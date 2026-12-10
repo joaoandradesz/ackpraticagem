@@ -1,0 +1,99 @@
+{
+  "empresa": "Albatroz Apoio Marítimo-Portuário",
+  "sigla": "ALB",
+  "cnpj": "32.618.895/0001-19",
+  "para": "Para Alexander,",
+  "dados": "omie-alb",
+  "so_conector": true,
+  "index": false,
+  "painel": "alb.html",
+  "irmaos": [
+    {
+      "rotulo": "ACK",
+      "href": "painel.html"
+    }
+  ],
+  "contas": {
+    "1920267967": {
+      "nome": "Itaú",
+      "detalhe": "Itaú · ag 0877 · c/c 98447-6",
+      "cc": "0877",
+      "obs": "sem movimento desde 28/10"
+    },
+    "1733818309": {
+      "nome": "Inter",
+      "detalhe": "Inter · ag 0001 · c/c 15874561-2",
+      "cc": "0001",
+      "obs": "Recebe o mútuo da ACK e paga tudo"
+    }
+  },
+  "saldos_documentados": [
+    {
+      "conta": "1920267967",
+      "data": "2026-12-09",
+      "valor": 0.1,
+      "documento": "Entradas_Saidas_ag0877cc984476_09-12-26.pdf"
+    },
+    {
+      "conta": "1733818309",
+      "data": "2026-12-09",
+      "valor": 13890.27,
+      "documento": "Extrato-11-09-2026-a-09-12-2026-PDF (2).pdf"
+    }
+  ],
+  "meses_faturamento": [
+    "2026-11",
+    "2026-12"
+  ],
+  "fluxo_ate": "2026-12-31",
+  "saidas_fora_do_omie": [],
+  "estimativas": {},
+  "categorias": {
+    "2.01.04": "Serviços Tomados",
+    "2.07.99": "Manutenção de Lanchas",
+    "2.03.03": "Férias",
+    "2.03.10": "Assistência Médica",
+    "2.01.99": "Pedágios",
+    "2.04.12": "Consultorias",
+    "2.03.01": "Salários",
+    "2.04.10": "Contabilidade",
+    "2.03.98": "Combustível",
+    "2.08.02": "Demais Despesas",
+    "2.04.11": "Advogados",
+    "2.01.98": "Locação de Equipamentos",
+    "2.03.97": "Uniformes e EPIs",
+    "2.07.01": "Compra de Equipamentos",
+    "2.03.06": "DCTFWeb",
+    "2.06.03": "PIS",
+    "2.06.04": "COFINS",
+    "2.05.04": "Tarifas Bancárias",
+    "2.03.12": "Alimentação",
+    "2.06.97": "CIM",
+    "2.06.05": "IRPJ",
+    "2.06.98": "CSLL",
+    "2.03.11": "Transporte",
+    "2.06.07": "ISS",
+    "2.03.07": "FGTS",
+    "2.08.98": "Mútuo - Praticagem PE",
+    "2.04.07": "Manutenção de Imobilizado",
+    "2.03.04": "Rescisões",
+    "2.04.99": "Reembolso de Despesas",
+    "2.06.96": "Taxas Diversas",
+    "2.03.14": "Outros Benefícios",
+    "2.05.03": "Pagamento de Empréstimos",
+    "2.08.96": "Empréstimo a Funcionários",
+    "2.03.96": "Cursos e Treinamentos",
+    "2.04.14": "Limpeza",
+    "2.03.08": "IRRF",
+    "2.04.98": "Copa e Cozinha",
+    "2.04.02": "Condomínio",
+    "2.03.05": "13º Salário",
+    "2.10.99": "Distribuição de Lucros"
+  },
+  "cats_irpj_csll": [
+    "2.06.05",
+    "2.06.98"
+  ],
+  "fora_do_fluxo": "mútuo a receber da ACK (entra conforme a necessidade de caixa, sem agenda), distribuições de lucros e títulos vencidos em cobrança",
+  "recorrentes_variaveis": []
+}

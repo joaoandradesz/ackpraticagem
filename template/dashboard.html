@@ -35,6 +35,8 @@ body::after { content: ""; position: fixed; left: 0; top: 0; bottom: 0; width: 4
 .top .meta { font-family: var(--f-display); font-size: 9.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--on-navy-dim); }
 .top .meta b { color: var(--orange); font-weight: 700; }
 .top .right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.top .irmao { font-family: var(--f-display); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: var(--orange); padding: 7px 14px; border-radius: 6px; text-decoration: none; }
+.top .irmao:hover, .top .irmao:focus-visible { filter: brightness(1.1); outline: 2px solid var(--on-navy); outline-offset: 2px; }
 .sim { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--on-navy); cursor: pointer; padding: 6px 10px;
   border: 1px solid rgba(255,255,255,.18); border-radius: 6px; }
 .sim input { accent-color: var(--orange); width: 14px; height: 14px; }
@@ -194,7 +196,7 @@ button:focus-visible, .chip:focus-visible, input:focus-visible, .col:focus-visib
     <span class="sep"></span>
     <div class="ttl">{{EMPRESA}} <em>caixa Itaú + Inter</em></div>
     <span class="meta hide-s">BPO Financeiro · <b>{{POSICAO}}</b></span>
-    <div class="right"></div>
+    <div class="right">{{IRMAO}}</div>
   </div>
 </header>
 

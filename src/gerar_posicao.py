@@ -324,7 +324,7 @@ def montar(cfg, D, hoje, saldos_omie):
 # ainda por receber entra pela previsão dos títulos a receber (marcado "previsto").
 VENC_IR = {1: "30/04", 2: "31/07", 3: "31/10", 4: "31/01"}
 LIM_LC224 = 1250000.0
-def provisao_ir(D, tit, hoje):
+def provisao_ir(D, tit, hoje, cats=("2.06.05", "2.06.06")):  # ALB lança a CSLL em 2.06.98
     ano = hoje.year
     reten = lambda c: sum(c.get(k) or 0 for k in ("nValorIR", "nValorCSLL", "nValorPIS", "nValorCOFINS", "nValorINSS", "nValorISS"))
     com = [t["cabecTitulo"] for t in D["R"] if t["cabecTitulo"]["cStatus"] != "CANCELADO" and d(t["cabecTitulo"]["dDtEmissao"]).year == ano
@@ -371,7 +371,7 @@ def provisao_ir(D, tit, hoje):
         det = x["detalhes"]
         partes = det.get("aCodCateg") or [{"cCodCateg": det.get("cCodCateg"), "nValor": x["cabecalho"]["nValorLanc"]}]
         for a in partes:
-            if a["cCodCateg"] in ("2.06.05", "2.06.06"):
+            if a["cCodCateg"] in cats:
                 dl = d(x["cabecalho"]["dDtLanc"])
                 q = {(ano, 4): 1, (ano, 7): 2, (ano, 10): 3, (ano + 1, 1): 4}.get((dl.year, dl.month))
                 if q:
@@ -605,7 +605,7 @@ def gerar_painel(cfg, M, hoje, saida, D):
         a = agg.setdefault(k, dict(dia=r["dia"], forn=r["forn"], v=0, n=0, conta=r["conta"], obs=r["cat"], tag="wait" if r["est"] else ""))
         a["v"] += r["v"]; a["n"] += 1
     rec = [dict(dia=a["dia"], forn=a["forn"], val=br(a["v"]) + (f" ({a['n']}×)" if a["n"] > 1 else ""), obs=a["obs"] + (" · valor estimado" if a["tag"] else ""), conta=a["conta"], tag=a["tag"]) for a in agg.values()]
-    ir = provisao_ir(D, M["tit"], hoje)
+    ir = provisao_ir(D, M["tit"], hoje, tuple(cfg.get("cats_irpj_csll", ("2.06.05", "2.06.06"))))
     var = [dict(r, val=f"proj. {br(ir[3]['total'])}", obs=f"4º tri, recebido até {dm(hoje)} + previsto · vence {ir[3]['venc']} · só projeção, não é a guia final (contabilidade)")
            if r["forn"].startswith("IRPJ") else r for r in cfg.get("recorrentes_variaveis", [])]
     rec = sorted(rec + var, key=lambda r: r["dia"])
@@ -627,7 +627,8 @@ def gerar_painel(cfg, M, hoje, saida, D):
     rep = {"{{DADOS}}": json.dumps(dados, ensure_ascii=False), "{{TITULO}}": f"Painel {cfg['sigla']} · {cfg['empresa']}", "{{EMPRESA}}": esc(cfg["empresa"]),
            "{{POSICAO}}": f"Posição {hoje:%d/%m/%Y} · extratos {M['d0']:%d/%m}", "{{JANELA}}": f"{dm(M['d0'] + dt.timedelta(days=1))} → {dm(M['fim'])}",
            "{{FATHINT}}": f"Omie · {len(tit)} títulos · valor líquido · Em Aberto = vencido (inclui vencidos anteriores)",
-           "{{CHIPSMES}}": chips, "{{MESESLBL}}": " + ".join(m[1] for m in meses), "{{BOLARQ}}": esc(M["bol_arq"] or "sem relatório do banco"), "{{RODAPE}}": rod}
+           "{{CHIPSMES}}": chips, "{{MESESLBL}}": " + ".join(m[1] for m in meses), "{{BOLARQ}}": esc(M["bol_arq"] or "sem relatório do banco"), "{{RODAPE}}": rod,
+           "{{IRMAO}}": "".join(f'<a class="irmao" href="{esc(i["href"])}">{esc(i["rotulo"])} →</a>' for i in cfg.get("irmaos", []))}
     for k, v in rep.items():
         tpl = tpl.replace(k, v)
     saida.write_text(tpl, encoding="utf-8")
@@ -641,9 +642,13 @@ def main():
     a = ap.parse_args()
     cfg = json.loads(Path(a.config).read_text(encoding="utf-8"))
     hoje = dt.date.fromisoformat(a.hoje)
-    cache = RAIZ / "dados" / "omie.json"
+    # ALB (Albatroz) não tem chave local: o cache vem do conector oficial do Omie e o gerador só roda --offline
+    base = cfg.get("dados", "omie")
+    if cfg.get("so_conector") and not a.offline:
+        raise SystemExit(f"{cfg['sigla']}: atualize dados/{base}.json pelo conector do Omie e rode com --offline")
+    cache = RAIZ / "dados" / f"{base}.json"
     D = json.loads(cache.read_text()) if a.offline else buscar_omie(cache)
-    so_cache = RAIZ / "dados" / "saldos_omie.json"
+    so_cache = RAIZ / "dados" / f"saldos_{base}.json"
     if a.offline and so_cache.exists():
         so = json.loads(so_cache.read_text())
     else:
@@ -655,11 +660,13 @@ def main():
     yms = cfg["meses_faturamento"]
     saida = RAIZ / "relatorios" / hoje.strftime("%Y-%m") / f"posicao-{cfg['sigla'].lower()}-{'-'.join(MESES[int(y[5:])-1][:3] for y in yms)}-{yms[-1][:4]}.html"
     final = gerar(cfg, M, hoje, saida)
-    (RAIZ / "index.html").write_text(saida.read_text(encoding="utf-8"), encoding="utf-8")  # última posição publicada na raiz (GitHub Pages)
+    if cfg.get("index", True):
+        (RAIZ / "index.html").write_text(saida.read_text(encoding="utf-8"), encoding="utf-8")  # última posição publicada na raiz (GitHub Pages)
     painel = saida.with_name(saida.name.replace("posicao-", "painel-"))
     gerar_painel(cfg, M, hoje, painel, D)
-    (RAIZ / "painel.html").write_text(painel.read_text(encoding="utf-8"), encoding="utf-8")
-    print(f"ok → {painel.relative_to(RAIZ)} e painel.html")
+    raiz_painel = cfg.get("painel", "painel.html")
+    (RAIZ / raiz_painel).write_text(painel.read_text(encoding="utf-8"), encoding="utf-8")
+    print(f"ok → {painel.relative_to(RAIZ)} e {raiz_painel}")
     print(f"ok → {saida.relative_to(RAIZ)} | caixa {br(M['caixa0'])} → {br(final)} em {M['fim']:%d/%m} | vencidos {len(M['vencidos'])} | boletos a baixar {len(M['baixar'])}")
 
 
