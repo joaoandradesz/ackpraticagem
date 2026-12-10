@@ -1,0 +1,104 @@
+{
+  "empresa": "ACK Apoio Aquaviário, Marítimo e Portuário",
+  "sigla": "ACK",
+  "cnpj": "39.561.053/0001-17",
+  "para": "Para Alexander,",
+  "contas": {
+    "1897804747": {
+      "nome": "Itaú",
+      "detalhe": "Itaú · ag 0877 · c/c 98448-4 (com aplicação automática)",
+      "cc": "0877",
+      "obs": "Recebe os boletos · aplicação automática somada ao saldo",
+      "somar_omie": [
+        "2348022379"
+      ]
+    },
+    "1806394174": {
+      "nome": "Inter",
+      "detalhe": "Inter · ag 0001 · c/c 8715353-0",
+      "cc": "0001",
+      "obs": "Recebe Petrobras e TEDs"
+    }
+  },
+  "saldos_documentados": [
+    {
+      "conta": "1897804747",
+      "data": "2026-12-09",
+      "valor": 680882.37,
+      "documento": "Entradas_Saidas_ag0877cc984484_09-12-26.pdf"
+    },
+    {
+      "conta": "1806394174",
+      "data": "2026-12-09",
+      "valor": 621126.15,
+      "documento": "Extrato-11-09-2026-a-09-12-2026-PDF (2).pdf"
+    }
+  ],
+  "meses_faturamento": [
+    "2026-11",
+    "2026-12"
+  ],
+  "fluxo_ate": "2026-12-31",
+  "saidas_fora_do_omie": [],
+  "estimativas": {},
+  "categorias": {
+    "2.08.99": "Distribuição de Lucros",
+    "2.08.98": "Mútuo ALB",
+    "2.06.05": "IRPJ",
+    "2.06.07": "ISS",
+    "2.08.02": "Demais Despesas",
+    "2.01.04": "Prestação de Serviços",
+    "2.06.98": "Taxas Diversas",
+    "2.07.02": "Compra ou Aluguel de Veículos",
+    "2.04.01": "Aluguel",
+    "2.04.11": "Advogados",
+    "2.04.07": "Manutenção de Imobilizado",
+    "2.04.99": "Conselhos e Associações",
+    "2.07.03": "Reformas",
+    "2.02.03": "Despesas de Transporte e Viagens",
+    "2.04.10": "Contabilidade",
+    "2.07.01": "Compra de Máquinas e Equipamentos",
+    "2.05.04": "Tarifas Bancárias",
+    "2.03.06": "DCTFWeb",
+    "2.05.02": "Multas",
+    "2.01.02": "Combustivel",
+    "2.05.01": "Juros sobre Empréstimos",
+    "2.03.10": "Assistência Médica",
+    "2.03.08": "IRRF",
+    "2.06.03": "PIS",
+    "2.04.08": "Seguros",
+    "2.06.06": "CSLL",
+    "2.06.95": "IOF"
+  },
+  "fora_do_fluxo": "distribuições de lucros e mútuos para a Albatroz (decisão dos sócios), títulos vencidos em cobrança e o IRPJ/CSLL do 4º trimestre (vence em 31/01, ver projeção no painel)",
+  "recorrentes_variaveis": [
+    {
+      "dia": 20,
+      "forn": "IRPFm · IRRF sobre lucros distribuídos (cód. 1841)",
+      "val": "55.466,66",
+      "obs": "projeção mensal fixa = último DARF (PA 10/2026) · dia 20 (útil anterior no fim de semana)",
+      "conta": "Inter",
+      "tag": ""
+    },
+    {
+      "dia": 30,
+      "lbl": "últ. d.u.",
+      "forn": "IRPJ + CSLL trimestral",
+      "val": "",
+      "obs": "",
+      "conta": "Itaú",
+      "tag": "wait"
+    }
+  ],
+  "projecoes": {
+    "iss": {
+      "aliquota": 0.05,
+      "dia": 10
+    },
+    "irpfm": {
+      "valor": 55466.66,
+      "dia": 20,
+      "categoria": "2.06.98"
+    }
+  }
+}
