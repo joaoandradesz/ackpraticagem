@@ -175,6 +175,15 @@ def montar(cfg, D, hoje, saldos_omie):
     pj = cfg.get("projecoes", {})
     cat_ir = pj.get("irpfm", {}).get("categoria", "2.03.08")  # ACK lança o IRRF 1841 em 2.06.98, junto do parcelamento
     proj_meses = {}
+
+    def guia_real(cat, venc, ref, marca=""):
+        # João, 09/12/2026: guia já lançada no Omie com a competência na observação é documento e vale sobre a projeção
+        for t in D["P"]:
+            c = t["cabecTitulo"]; ob = c.get("observacao") or ""; v = d(c["dDtVenc"])
+            if c.get("cCodCateg") == cat and c["cStatus"] != "CANCELADO" and (v.year, v.month) == (venc.year, venc.month) \
+                    and ref.strftime("%m/%Y") in ob and marca in ob:
+                return True
+        return False
     if pj.get("iss"):
         por_id = {t["cabecTitulo"]["nCodTitulo"]: t["cabecTitulo"] for t in D["R"]}
         com = [c for c in por_id.values() if c["cStatus"] != "CANCELADO" and (c.get("nValorIR") or 0) > 0 and d(c["dDtEmissao"]).year == hoje.year]
@@ -188,6 +197,8 @@ def montar(cfg, D, hoje, saldos_omie):
                 break
             ref = (venc.replace(day=1) - dt.timedelta(days=1))
             if venc <= d0:
+                continue
+            if guia_real("2.06.07", venc, ref):
                 continue
             bruto_m = ret_m = 0.0
             for t in tit:
@@ -208,7 +219,7 @@ def montar(cfg, D, hoje, saldos_omie):
             v = m.replace(day=pj["irpfm"]["dia"])
             while v.weekday() >= 5:
                 v -= dt.timedelta(days=1)
-            if d0 < v <= fim:
+            if d0 < v <= fim and not guia_real(cat_ir, v, m - dt.timedelta(days=1), "1841"):
                 proj_meses[(cat_ir, v.year, v.month)] = pj["irpfm"]["valor"]
                 dias[v]["sai"].append((f"IRPFm · IRRF 1841 sobre lucros <span class=\"pill pill-av\" style=\"font-size:8px\">projeção</span>", "IRRF / DARF", pj["irpfm"]["valor"]))
             m = (m.replace(day=28) + dt.timedelta(days=5)).replace(day=1)
