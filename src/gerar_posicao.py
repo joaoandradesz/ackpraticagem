@@ -255,6 +255,17 @@ def montar(cfg, D, hoje, saldos_omie):
             cp_prox.append(dict(dia=v.day, forn=cli.get(c["nCodCliente"], "?"), v=proj_meses.get(kp, c["nValorTitulo"]), cat=catn.get(c.get("cCodCateg") or "", "Outros") + (" · projeção 5% do faturado" if kp in proj_meses else ""),
                                 conta=cfg["contas"].get(str(c.get("nCodCC")), {}).get("nome", "—"), est=str(c["nCodTitulo"]) in est))
 
+    # IRPJ/CSLL trimestral: quando o vencimento cai dentro da janela, a projeção entra no fluxo (último dia útil),
+    # a menos que a guia já esteja no contas a pagar daquele mês
+    cats_ir = tuple(cfg.get("cats_irpj_csll", ("2.06.05", "2.06.06")))
+    for q in provisao_ir(D, tit, hoje, cats_ir):
+        v = d(q["venc"])
+        while v.weekday() >= 5:
+            v -= dt.timedelta(days=1)
+        tem_guia = any(t["cabecTitulo"].get("cCodCateg") in cats_ir and t["cabecTitulo"]["cStatus"] != "CANCELADO"
+                       and (d(t["cabecTitulo"]["dDtVenc"]).year, d(t["cabecTitulo"]["dDtVenc"]).month) == (v.year, v.month) for t in D["P"])
+        if d0 < v <= fim and q["total"] > 0 and not tem_guia:
+            dias[v]["sai"].append((f"IRPJ + CSLL {q['q']}º tri <span class=\"pill pill-av\" style=\"font-size:8px\">projeção</span>", "IRPJ / CSLL", q["total"]))
     fluxo, saldo = [], caixa0
     for dia in sorted(dias):
         e = sum(v for *_, v in dias[dia]["ent"]); s = sum(v for *_, v in dias[dia]["sai"])

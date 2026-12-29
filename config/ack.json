@@ -23,22 +23,22 @@
   "saldos_documentados": [
     {
       "conta": "1897804747",
-      "data": "2026-12-09",
-      "valor": 680882.37,
-      "documento": "Entradas_Saidas_ag0877cc984484_09-12-26.pdf"
+      "data": "2026-12-29",
+      "valor": 1187654.87,
+      "documento": "saldo do Omie em 29/12, lançamentos conciliados (extrato do Itaú pendente)"
     },
     {
       "conta": "1806394174",
-      "data": "2026-12-09",
-      "valor": 621126.15,
-      "documento": "Extrato-11-09-2026-a-09-12-2026-PDF.pdf"
+      "data": "2026-12-29",
+      "valor": 570000.0,
+      "documento": "Extrato-01-01-2026-a-29-12-2026-OFX.ofx"
     }
   ],
   "meses_faturamento": [
     "2026-11",
     "2026-12"
   ],
-  "fluxo_ate": "2026-12-31",
+  "fluxo_ate": "2027-01-31",
   "saidas_fora_do_omie": [],
   "estimativas": {},
   "categorias": {
@@ -70,7 +70,7 @@
     "2.06.06": "CSLL",
     "2.06.95": "IOF"
   },
-  "fora_do_fluxo": "distribuições de lucros e mútuos para a Albatroz (decisão dos sócios), títulos vencidos em cobrança e o IRPJ/CSLL do 4º trimestre (vence em 31/01, ver projeção no painel)",
+  "fora_do_fluxo": "distribuições de lucros e mútuos para a Albatroz (decisão dos sócios) e títulos vencidos em cobrança",
   "recorrentes_variaveis": [
     {
       "dia": 20,
